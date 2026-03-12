@@ -125,21 +125,33 @@ async def value_agent(state: AgentState) -> AgentState:
             current_date = current_data.get('current_date', '未知日期')
 
             # 构建详细的分析请求
-            agent_input = f"""请分析{company_name}（股票代码：{stock_code}）的估值情况。
+# 从state取健身用户信息
+            weight = current_data.get('weight', '未知')
+            height = current_data.get('height', '未知')
+            goal = current_data.get('goal', '未知')
+            frequency = current_data.get('frequency', '未知')
+            gender = current_data.get('gender', '未知')
 
-当前时间：{current_time_info}
-当前日期：{current_date}
+            agent_input = f"""请分析以下用户的健身进度和目标规划。
 
-请进行以下估值分析：
-1. 获取公司基本信息（市值、股价等）
-2. 获取并分析主要估值指标（市盈率、市净率、市销率等）
-3. 将估值指标与行业平均水平进行对比分析
-4. 分析历史估值水平变化趋势
-5. 获取并分析股息数据和股息收益率
-6. 计算和分析内在价值
-7. 提供估值总结和投资建议
+用户信息：
+- 性别：{gender}
+- 体重：{weight}
+- 身高：{height}
+- 训练目标：{goal}
+- 每周训练频率：{frequency}
 
-请使用可用的工具获取实际数据进行分析，而不是基于假设。如果某些数据无法获取，请尝试使用不同的工具或参数组合，基于可用信息提供尽可能全面的分析。"""
+请从以下8个维度进行进度分析：
+1. 当前身体指标评估：计算BMI、估算体脂率
+2. 与健康标准对比：和同龄同性别参考值对比
+3. 目标数据测算：需要改变多少体重/体脂，需要多少周
+4. 预期进度时间线：4周/8周/12周的预期里程碑
+5. 关键监测指标：建议追踪哪些数据及测量方法
+6. 停滞期预判与应对：什么时候可能遇到平台期
+7. 训练效果评估方法：如何用客观数据判断训练是否有效
+8. 长期维持策略：达到目标后如何维持，避免反弹
+
+请给出专业的进度分析和目标规划。"""
 
             logger.info(f"Agent input: {agent_input}")
 
@@ -210,7 +222,7 @@ async def value_agent(state: AgentState) -> AgentState:
                 f"{SUCCESS_ICON} ValueAgent: Successfully completed valuation analysis.")
 
             # 8. 更新状态
-            current_data["value_analysis"] = final_output
+            current_data["progress_analysis"] = final_output
             current_metadata["value_agent_executed"] = True
             current_metadata["value_agent_timestamp"] = str(time.time())
             current_metadata["value_agent_execution_time"] = f"{execution_time:.2f} seconds"

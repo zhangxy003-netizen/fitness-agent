@@ -30,6 +30,7 @@ curl-cffi = "^0.11.1"
 aiohttp = "^3.9.3"
 asyncio = "^3.4.3"
 pytest-asyncio = "^0.26.0"
+tiktoken = "^0.12.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.2.0"
@@ -42,6 +43,12 @@ flake8 = "^6.1.0"
 name = "mirrors"
 url = "https://repo.huaweicloud.com/repository/pypi/simple"
 priority = "supplemental"
+
+
+[[tool.poetry.source]]
+name = "tsinghua"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
+priority = "primary"
 
 [build-system]
 requires = ["poetry-core"]

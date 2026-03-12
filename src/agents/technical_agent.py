@@ -107,21 +107,33 @@ async def technical_agent(state: AgentState) -> AgentState:
             current_date = current_data.get('current_date', '未知日期')
             
             # 构建详细的分析请求
-            agent_input = f"""请分析{company_name}（股票代码：{stock_code}）的技术指标。
+# 从state取健身用户信息
+            weight = current_data.get('weight', '未知')
+            height = current_data.get('height', '未知')
+            goal = current_data.get('goal', '未知')
+            frequency = current_data.get('frequency', '未知')
+            gender = current_data.get('gender', '未知')
 
-当前时间：{current_time_info}
-当前日期：{current_date}
+            agent_input = f"""请为以下用户制定营养饮食方案。
 
-请进行以下技术分析：
-1. 获取股票基本信息和最新价格
-2. 获取历史K线数据（建议获取最近3-6个月的数据）
-3. 分析价格趋势和技术形态
-4. 分析成交量变化
-5. 计算和分析主要技术指标（如移动平均线、MACD、RSI等）
-6. 识别支撑位和阻力位
-7. 提供技术面总结和短期走势判断
+用户信息：
+- 性别：{gender}
+- 体重：{weight}
+- 身高：{height}
+- 训练目标：{goal}
+- 每周训练频率：{frequency}
 
-请使用可用的工具获取实际数据进行分析，而不是基于假设。"""
+请从以下8个维度进行营养分析：
+1. 每日热量需求：计算BMR和TDEE，确定目标热量
+2. 三大营养素分配：蛋白质/碳水/脂肪的克数和比例
+3. 蛋白质来源推荐：列出高蛋白食物及每100g含量
+4. 每日饮食时间安排：训练日和非训练日的进餐时机
+5. 三餐饮食方案示例：早中晚餐和加餐的具体食物建议
+6. 补剂建议：是否需要蛋白粉、肌酸等及使用方法
+7. 常见饮食误区：针对用户目标需要避免的饮食问题
+8. 饮食可持续性建议：如何让饮食计划更容易坚持
+
+请给出专业的营养建议。"""
 
             logger.info(f"Agent input: {agent_input}")
 
@@ -186,7 +198,7 @@ async def technical_agent(state: AgentState) -> AgentState:
             logger.info(f"{SUCCESS_ICON} TechnicalAgent: Successfully completed technical analysis.")
 
             # 8. 更新状态
-            current_data["technical_analysis"] = final_output
+            current_data["nutrition_analysis"] = final_output
             current_metadata["technical_agent_executed"] = True
             current_metadata["technical_agent_timestamp"] = str(time.time())
             current_metadata["technical_agent_execution_time"] = f"{execution_time:.2f} seconds"
